@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civic Admin Portal</title>
+<link rel="stylesheet" href="civic_admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+</head>
+<body>
+
+<header>
+<h2>Admin Portal</h2>
+<button class="btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="card" id="loginBox">
+<h3>Admin Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button class="btn" onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+
+<div id="dashboard" class="admin-grid-layout">
+    
+    <div class="card filter-card">
+        <h3>Filter & Sort</h3>
+        <label>Department</label>
+        <select id="filterDepartment" onchange="loadCases()">
+            <option value="">All Departments</option>
+            <option value="road">Infrastructure & Urban</option>
+            <option value="water">Water & Sanitation</option>
+            <option value="waste">Waste Management</option>
+            <option value="Electricity">Electricity & Energy</option>
+            <option value="Environment">Environment & Health</option>
+            <option value="safety">Safety & Security</option>
+            <option value="transport">Transportation</option>
+            <option value="health">Health & Social Welfare</option>
+        </select>
+        <label>Category</label>
+        <select id="filterCategory" onchange="loadCases()">
+            <option value="">All Categories</option>
+            <option>Potholes</option><option>Broken Streetlights</option><option>Irregular Water Supply</option>
+        </select>
+        <label>Status</label>
+        <select id="filterStatus" onchange="loadCases()">
+            <option value="">All Statuses</option><option>open</option><option>urgent</option><option>resolved</option>
+        </select>
+        <label>Severity</label>
+        <select id="filterSeverity" onchange="loadCases()">
+            <option value="">All Severities</option><option>Low</option><option>Medium</option><option>High</option>
+        </select>
+        <label>Sort by Date</label>
+        <select id="sortDate" onchange="loadCases()">
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
+        </select>
+        <input id="searchText" placeholder="Search report details..." oninput="loadCases()">
+        <button class="btn btn-full-width" onclick="exportCSV()">Export Data (.CSV)</button>
+    </div>
+
+    <div class="visuals-container">
+        <div class="card map-card">
+            <h3>Incident Map <small>(Active Cases)</small></h3>
+            <div id="map"></div>
+        </div>
+
+        <div class="card stats-card">
+            <h3>Key Statistics</h3>
+            <p id="resolvedCount" class="stat-metric"></p>
+            <canvas id="departmentChart"></canvas>
+        </div>
+    </div>
+    
+    <div class="card list-card">
+        <h3>Incident Reports</h3>
+        <div id="caseList"></div>
+    </div>
+    
+    <div class="card trends-card">
+        <h3>Report Status and Trends</h3>
+        <div class="chart-row">
+            <div class="chart-half"><canvas id="statusChart"></canvas></div> 
+            <div class="chart-half"><canvas id="dailyChart"></canvas></div>
+        </div>
+    </div>
+    
+</div>
+
+<script src="civic_admin.js"></script>
+</body>
+</html>

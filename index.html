@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicX | Report an Issue</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<header>
+  <h1>CiviX</h1>
+  <button class="btn" onclick="window.location='civic_admin.html'">Admin Login</button>
+</header>
+
+<div class="card">
+  <h3>Report an Issue</h3>
+
+  <div class="card-grid-container">
+    
+    <div class="report-form-section">
+      
+      <div>
+        <label>Concerned Department</label>
+        <div id="departmentSelection" class="department-group">
+          <button class="dep-btn active" data-dep-value="road">Infrastructure & Urban</button>
+          <button class="dep-btn" data-dep-value="water">Water & Sanitation</button>
+          <button class="dep-btn" data-dep-value="waste">Waste Management</button>
+          <button class="dep-btn" data-dep-value="Electricity">Electricity & Energy</button>
+          <button class="dep-btn" data-dep-value="Environment">Environment & Health</button>
+          <button class="dep-btn" data-dep-value="safety">Safety & Security</button>
+          <button class="dep-btn" data-dep-value="transport">Transportation</button>
+          <button class="dep-btn" data-dep-value="health">Health & Social Welfare</button>
+        </div>
+        <input type="hidden" id="Department" value="road">
+      </div>
+      
+      <label>Category</label>
+      <select id="category">
+        <option value ="">Select Category</option>
+      </select><br>
+
+      <label>Severity</label>
+      <select id="severity">
+        <option>Low</option><option>Medium</option><option>High</option>
+      </select><br>
+
+      <label>Details</label>
+      <textarea id="details" placeholder="Describe the issue in detail..."></textarea>
+      <button class="btn ghost" onclick="startVoice()">🎙 Voice to Text</button><br>
+
+      <label>Attach Proofs</label>
+      <input type="file" id="proof" multiple><br>
+      
+      <label>Location</label>
+      <input id="location" placeholder="Auto-capturing location..." readonly>
+      <div id="map"></div> <label><input type="checkbox" id="manualUrgent"> Mark as Urgent</label><br><br>
+
+      <h4>Emergency Contacts</h4>
+      <div id="emergency">
+        <button class="btn ghost" onclick="callEmergency('Police','100')">🚓 Police</button>
+        <button class="btn ghost" onclick="callEmergency('Ambulance','102')">🚑 Ambulance</button>
+        <button class="btn ghost" onclick="callEmergency('Fire','101')">🔥 Fire</button>
+      </div>
+
+      <button class="btn btn-full-width" onclick="submitCase()">Submit Report</button>
+      <p id="msg"></p>
+      
+    </div>
+    
+    <div class="report-display-section">
+        <h4>Your Submissions</h4>
+        <div id="myReports" class="report-feed"></div>
+
+        <h4>Community Reviews</h4>
+        <div id="reviewList" class="report-feed"></div>
+    </div>
+    
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+/* Import Inter for a professional look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif; 
+  background: #f4f7f9; /* Clean, light grey background */
+  margin: 0;
+  color: #1a202c; 
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+ position: relative;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px; 
+  background: #0b66ff;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); 
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.card {
+  background: #ffffff; 
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 12px;
+  width: 95%; 
+  max-width: none; 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08); 
+}
+
+/* --- Two-Column Grid Layout (Desktop) --- */
+.card-grid-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; 
+    gap: 30px;
+    padding-top: 20px;
+}
+
+.report-form-section {
+    padding-right: 20px; 
+    border-right: 1px solid #e2e8f0; 
+}
+
+/* --- Input & Control Styling --- */
+input, select, textarea {
+  width: 100%; 
+  box-sizing: border-box; 
+  margin-bottom: 15px;
+  padding: 12px; 
+  border: 1px solid #d1d5db; 
+  border-radius: 8px; 
+  font-family: 'Inter', sans-serif;
+  font-size: 1em;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus { 
+  border-color: #0b66ff; 
+  box-shadow: 0 0 0 3px rgba(11, 102, 255, 0.2); 
+  outline: none; 
+}
+
+textarea { resize: vertical; min-height: 100px; }
+
+/* --- Button Styling --- */
+.btn {
+  background: #0b66ff;
+  color: #fff;
+  padding: 12px 24px; 
+  border: none; 
+  border-radius: 8px; 
+  cursor: pointer;
+  margin: 4px 0;
+  width: auto; 
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.1s;
+}
+
+.btn:hover { background: #005ce6; transform: translateY(-1px); }
+
+.btn.ghost {
+  background: transparent;
+  border: 2px solid #0b66ff; 
+  color: #0b66ff;
+  font-weight: 500;
+}
+
+.btn.ghost:hover { background: #eef2ff; }
+
+.btn-full-width {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* --- Department Selection Button Group Styling --- */
+.department-group {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 8px; 
+    margin-bottom: 20px;
+}
+
+.dep-btn {
+    flex-grow: 1; 
+    min-width: 150px; 
+    padding: 10px 15px;
+    border-radius: 6px; 
+    border: 1px solid #d1d5db;
+    background: #f9fafb; 
+    color: #1a202c;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.dep-btn:hover { border-color: #0b66ff; background: #eef2ff; }
+
+.dep-btn.active {
+    border-color: #0b66ff;
+    background: #0b66ff;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(11, 102, 255, 0.4); 
+    transform: translateY(-2px);
+}
+
+/* --- Map and Report Feed Styling --- */
+#map {
+  border-radius: 8px;
+  margin: 10px 0 20px 0;
+  height: 350px; 
+  width: 100%; 
+}
+
+.report-feed {
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+#myReports .case, #reviewList .case {
+  font-family: 'Inter', sans-serif;
+  border: 1px solid #e5e7eb;
+  padding: 15px; 
+  margin-bottom: 15px;
+  border-radius: 8px; 
+  background: #f9fafb;
+  border-left: 5px solid #0b66ff; 
+  display: block; /* Important for stacking details */
+}
+
+/* NEW: Refined text structure for Your Submissions */
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.report-title {
+    font-size: 1.15em;
+    font-weight: 700;
+    color: #0b66ff; 
+    margin: 0;
+    padding: 0;
+}
+
+.report-subtitle {
+    font-size: 0.9em;
+    color: #555;
+    margin: 0 0 8px 0;
+}
+
+.report-snippet {
+    font-size: 0.95em;
+    color: #333;
+    margin: 0 0 5px 0;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* --- Mobile Fallback: Stacked Columns --- */
+@media (max-width: 900px) {
+    .card-grid-container {
+        grid-template-columns: 1fr;
+    }
+    .report-form-section {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    .dep-btn {
+        width: 100%; 
+        min-width: 0;
+    }
+}
+/* --- Styling for the Delete Button --- */
+.btn.delete-btn {
+    background-color: #ef4444; /* Red color for warning/deletion */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn.delete-btn:hover {
+    background-color: #dc2626; /* Darker red on hover */
+}
+
+/* Ensure buttons are grouped and spaced nicely at the bottom of the case card */
+.case-actions {
+    margin-top: 15px;
+    display: flex; /* Makes the buttons sit next to each other */
+    gap: 10px; /* Space between buttons */
+    align-items: center;
+}
+
+/* Fix for existing buttons to ensure they inherit the grouping style */
+.case-actions .btn {
+    margin-top: 0;
+}
+/* --- Styles for Proof Images --- */
+.proofs-container {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e5e7eb;
+    display: flex; 
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.proof-thumbnail {
+    width: 80px;      
+    height: 80px;
+    object-fit: cover; 
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    cursor: pointer; 
+    transition: transform 0.2s;
+}
+
+.proof-thumbnail:hover {
+    transform: scale(1.05);
+}
+
+
+/* --- Styles for Delete Button and Action Group --- */
+
+/* Container to hold the buttons (Review and Delete) side-by-side */
+.case-actions {
+    margin-top: 15px;
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+}
+
+/* Style for the new Delete button */
+.btn.delete-btn {
+    background-color: #ef4444; /* Red color */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    line-height: 1.2; 
+}
+
+.btn.delete-btn:hover {
+    background-color: #dc2626; /* Darker red on hover */
+}
+
+.case-actions .btn {
+    margin-top: 0;
+}
+/* --- Styles for Proof Images (User Submissions) --- */
+.proofs-container {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e5e7eb;
+    display: flex; /* Arranges thumbnails side-by-side */
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.proof-thumbnail {
+    width: 150px;      /* Fixed thumbnail size */
+    height: 100px;
+    object-fit: cover; /* Ensures images are cropped nicely */
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    cursor: pointer; 
+    transition: transform 0.2s;
+}
+
+.proof-thumbnail:hover {
+    transform: scale(1.05);
+}
